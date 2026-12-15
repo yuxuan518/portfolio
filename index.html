@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡宇暄 | 個人簡歷網站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav>
+    <div class="logo" contenteditable="false">Yu-Xuan Jian</div>
+    <ul class="nav-links">
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#experience">經歷</a></li>
+      <li><a href="#projects">作品集</a></li>
+      <li><a href="#contact">聯絡方式</a></li>
+    </ul>
+    <div class="edit-controls">
+      <button id="toggleEditBtn" class="btn-edit">✏️ 開啟編輯模式</button>
+      <button id="resetDataBtn" class="btn-reset" style="display:none;">↺ 恢復預設</button>
+    </div>
+  </nav>
+
+  <!-- 編輯提示橫幅 -->
+  <div id="editBanner" class="edit-banner" style="display:none;">
+    目前為<strong>編輯模式</strong>：請直接點擊下方任何文字進行修改，完成後點擊「儲存並結束編輯」即可保留設定。
+  </div>
+
+  <main id="editableContent">
+    <!-- 1. 個人資訊區塊 -->
+    <section id="about">
+      <div class="profile-card">
+        <div class="avatar-box">
+          <!-- 若有個人大頭照，可將下方 div 換成 <img src="avatar.jpg" alt="大頭照"> -->
+          <div class="avatar-placeholder editable">簡</div>
+        </div>
+        <div class="profile-info">
+          <h1 class="editable">簡宇暄 (Yu-Xuan Jian)</h1>
+          <p class="subtitle editable">輔仁大學 醫學資訊與創新應用學士學位學程</p>
+          <p class="bio editable">
+            具備醫學健康背景與資訊工程思維的跨領域學習者，熟悉 Java 物件導向開發、Python 資料分析與前端網頁設計，熱衷於將技術與視覺美感結合。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 工作 / 經歷時間軸（涵蓋國中、高中、大一） -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>工作與學習經歷時間軸</h2>
+        <button class="btn-add edit-only" onclick="addExperience()">＋ 新增經歷</button>
+      </div>
+      <div class="timeline" id="experienceContainer">
+        <div class="timeline-item">
+          <button class="del-card-btn edit-only" onclick="removeCard(this)">刪除</button>
+          <span class="timeline-date editable">大一時期｜2025.09 – 2026.06</span>
+          <h3 class="editable">亞洲大學 職能治療學系 學習與實務訓練</h3>
+          <p class="editable">學年總平均 92.84 分（系排第 3、班排第 2），完成大體解剖學實驗觀察並考取基本救命術（BLS）證照。</p>
+        </div>
+
+        <div class="timeline-item">
+          <button class="del-card-btn edit-only" onclick="removeCard(this)">刪除</button>
+          <span class="timeline-date editable">高中時期｜2022.09 – 2025.06</span>
+          <h3 class="editable">多科小老師、風紀股長與跆拳道社訓練</h3>
+          <p class="editable">連續三年擔任國、英、生、歷與健護小老師及風紀股長，參與國際運算思維挑戰賽並培養長期社團紀律。</p>
+        </div>
+
+        <div class="timeline-item">
+          <button class="del-card-btn edit-only" onclick="removeCard(this)">刪除</button>
+          <span class="timeline-date editable">國中時期｜2019.09 – 2022.06</span>
+          <h3 class="editable">資訊科技社團與班級幹部</h3>
+          <p class="editable">接觸基礎程式邏輯與數位排版，負責班級活動協調與同儕課業協助。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 專案作品集展示 -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>專案作品集</h2>
+        <button class="btn-add edit-only" onclick="addProject()">＋ 新增作品</button>
+      </div>
+      <div class="projects-grid" id="projectsContainer">
+        <div class="project-card">
+          <button class="del-card-btn edit-only" onclick="removeCard(this)">刪除</button>
+          <div>
+            <h3 class="editable">網頁版多功能計算機</h3>
+            <div class="project-role editable">角色分工：獨立開發（前端版面與邏輯實作）</div>
+            <p class="editable">使用 HTML、CSS 與 JavaScript 製作的響應式計算機網頁，並透過 GitHub Pages 完成線上部署。</p>
+          </div>
+          <a href="https://yuxuan518.github.io/calculator-app/" target="_blank" class="project-link editable">查看專案網站 →</a>
+        </div>
+
+        <div class="project-card">
+          <button class="del-card-btn edit-only" onclick="removeCard(this)">刪除</button>
+          <div>
+            <h3 class="editable">Python 貸款還款試算器</h3>
+            <div class="project-role editable">角色分工：獨立開發（演算法與介面設計）</div>
+            <p class="editable">運用 Python Tkinter 開發桌面應用程式，支援本息攤還計算與提前還款排程模擬。</p>
+          </div>
+          <a href="https://github.com/yuxuan518" target="_blank" class="project-link editable">查看 GitHub 專案 →</a>
+        </div>
+
+        <div class="project-card">
+          <button class="del-card-btn edit-only" onclick="removeCard(this)">刪除</button>
+          <div>
+            <h3 class="editable">治療性視覺藝術創作工作坊</h3>
+            <div class="project-role editable">角色分工：活動企劃與視覺設計</div>
+            <p class="editable">結合水彩漸層繪畫與日常媒材，設計三階段藝術欣賞與創作引導活動，培養觀察與表達力。</p>
+          </div>
+          <a href="#contact" class="project-link editable">聯絡索取企劃 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 聯絡方式區塊 -->
+    <section id="contact">
+      <h2>聯絡方式</h2>
+      <div class="contact-card">
+        <p class="editable">歡迎透過以下方式與我聯繫交流專案合作或學習心得：</p>
+        <div class="social-links">
+          <a href="mailto:yuxuan.example@gmail.com" class="editable">📧 Email: yuxuan.example@gmail.com</a>
+          <a href="https://github.com/yuxuan518" target="_blank" class="editable">💻 GitHub: yuxuan518</a>
+          <a href="https://www.instagram.com/" target="_blank" class="editable">📸 Instagram</a>
+          <a href="https://www.threads.net/" target="_blank" class="editable">🧵 Threads</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 簡宇暄 (Yu-Xuan Jian) | Built with HTML, CSS & JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html> 
